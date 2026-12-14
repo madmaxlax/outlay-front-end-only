@@ -1,0 +1,191 @@
+/* Outlay's one stylesheet. Light theme only, system fonts only, sized to be
+   read from the back of a meeting room. The colours are named once here and
+   match the process diagram in the deck. */
+
+:root {
+  --ink: #16181d;
+  --paper: #faf8f5;
+  --card: #ffffff;
+  --hairline: #d9d4cc;
+  --muted: #6b6f76;
+  --accent: #c2410c;
+  --teal: #0b7285;
+  --green: #2b8a3e;
+  --amber: #e67700;
+  --red: #c92a2a;
+  --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0 0 64px; background: var(--paper); color: var(--ink); font: 17px/1.45 var(--sans); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--accent); }
+.muted, .notice, .hint, .caption { color: var(--muted); }
+
+/* 1,150px of content, centred. */
+.top, main { max-width: 1198px; margin: 0 auto; padding: 0 24px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; }
+.brand-name { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-customer { padding-left: 14px; border-left: 1px solid var(--hairline); color: var(--muted); }
+.switcher { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.switcher select { width: 290px; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; max-width: 1198px; margin: 0 auto 8px; padding: 10px 24px; border-block: 1px dashed var(--hairline); color: var(--muted); font-size: 15px; }
+.feed { display: flex; align-items: center; gap: 12px; }
+.feed .button { height: 34px; padding: 0 14px; font-size: 15px; }
+.feed-last { font-family: var(--mono); font-size: 14px; }
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+}
+.person h1 { color: var(--ink); font-size: 30px; letter-spacing: -0.01em; }
+.card-number { color: var(--ink); font-weight: 600; }
+.notice { margin-top: 12px; }
+
+/* Controls */
+input, select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #a9a39a;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+input::placeholder { color: #8b8f96; }
+.field { display: grid; gap: 3px; color: var(--muted); font-size: 15px; }
+.field input, .field select { font-size: 17px; }
+.button {
+  height: 42px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 16px var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:enabled:hover { background: #f1ede6; }
+.button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.button.primary:enabled:hover { border-color: #b83b0a; background: #b83b0a; }
+.button.danger { border-color: var(--red); background: var(--red); color: #fff; }
+.button.danger:enabled:hover { border-color: #a52121; background: #a52121; }
+.button:disabled { border-color: var(--hairline); background: #efebe4; color: #8b8f96; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Status pills: a coloured dot and always the word. */
+.badge {
+  --tone: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 12px 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 9%, white);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tone); }
+.badge.needs_details { --tone: var(--amber); }
+.badge.rejected { --tone: var(--red); }
+.badge.submitted { --tone: var(--teal); }
+.badge.approved { --tone: var(--green); }
+
+/* Groups and rows (every page) */
+.group { margin-top: 20px; }
+h2 { margin-bottom: 8px; font-size: 20px; line-height: 1.3; }
+.rows, .budget, .empty { border: 1px solid var(--hairline); border-radius: 8px; background: var(--card); }
+.empty { padding: 16px 20px; border-style: dashed; background: none; color: var(--muted); }
+.row { padding: 13px 20px 14px; }
+.row + .row { border-top: 1px solid var(--hairline); }
+
+/* Line one of a row: merchant, time, amount. The time and amount columns
+   are fixed so they line up from row to row. */
+.charge { display: grid; grid-template-columns: minmax(0, 1fr) 230px 130px; gap: 16px; align-items: baseline; }
+.charge.with-name { grid-template-columns: 136px minmax(0, 1fr) 146px 122px; gap: 14px; }
+.employee, .category { font-weight: 600; }
+/* Raw card-feed text, shown as it arrived. */
+.merchant { font: 600 18px var(--mono); overflow-wrap: anywhere; }
+.date { color: var(--muted); text-align: right; white-space: nowrap; }
+.amount { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.amount.reversed { color: var(--muted); text-decoration: line-through; }
+.details { margin-top: 3px; overflow-wrap: anywhere; }
+.details span { margin-right: 16px; }
+
+/* Line two of an editable row: category, memo, receipt note, button. */
+.fields {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 3fr) minmax(0, 2fr) auto;
+  gap: 6px 14px;
+  align-items: end;
+  margin-top: 8px;
+}
+.hint { font-size: 15px; }
+.fields .button { min-width: 116px; }
+.fields .hint { grid-column: 1 / -1; text-align: right; }
+.reason {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-left: 4px solid var(--red);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--red) 7%, white);
+  overflow-wrap: anywhere;
+}
+.reason strong, .error { color: var(--red); }
+.error { margin-top: 8px; font-weight: 600; }
+
+/* Manager view: the queue, and the budget beside it. */
+.manager { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; align-items: start; margin-top: 20px; }
+.decide { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.decide .details { flex: 1; margin-top: 0; }
+/* In the narrower queue column the receipt note gets its own line. */
+.decide .details .muted { display: block; }
+.actions { display: flex; gap: 8px; }
+.reject { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: end; margin-top: 10px; }
+
+.budget { padding: 16px 22px 18px; }
+.budget-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.budget-title .muted { font-size: 17px; font-weight: 400; }
+.headline { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar {
+  display: flex;
+  height: 26px;
+  margin: 12px 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: #f1ede6;
+  overflow: hidden;
+}
+.bar .spent, .swatch.spent { background: var(--teal); }
+/* Stripes as well as colour, so pending reads apart from spent in greyscale. */
+.bar .pending, .swatch.pending { background: repeating-linear-gradient(135deg, var(--amber) 0 5px, #ffd08a 5px 10px); }
+.figures div { display: flex; justify-content: space-between; padding: 5px 0; }
+.figures dt { display: flex; align-items: center; gap: 10px; }
+.figures dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.figures div.total { margin-top: 5px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.swatch { width: 14px; height: 14px; border-radius: 3px; }
+.swatch.remaining { border: 1px solid #a9a39a; background: #f1ede6; }
+.caption { margin-top: 10px; font-size: 15px; }
+
+/* Landing page: the two teams side by side, one person to a row. */
+.teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.who { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.who a { font-size: 19px; font-weight: 600; }
+
+/* Narrower windows: the side-by-side columns stack. */
+@media (max-width: 1000px) {
+  .manager, .teams { grid-template-columns: minmax(0, 1fr); }
+}

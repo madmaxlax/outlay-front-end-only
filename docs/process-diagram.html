@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Outlay works</title>
+<!-- The process diagram for slides. It carries no heading of its own (the slide
+     has one). Open in a browser at 1600 by 900 and screenshot it; the same flow is in docs/architecture.md as Mermaid. -->
+<style>
+  html, body { margin: 0; background: #faf8f5; }
+  svg { display: block; width: 1600px; height: 900px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .zone { font-size: 20px; font-weight: 600; letter-spacing: 1.5px; fill: #6b6f76; }
+  .name { font-size: 28px; font-weight: 700; fill: #16181d; }
+  .small-name { font-size: 25px; font-weight: 700; fill: #16181d; }
+  .detail { font-size: 20px; fill: #3d4148; }
+  .code { font-size: 19px; fill: #3d4148; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .label { font-size: 19px; fill: #6b6f76; }
+  .box { fill: #ffffff; stroke: #16181d; stroke-width: 2; }
+  .feed { fill: #fff1e6; stroke: #d9480f; stroke-width: 2.5; }
+  .view { fill: #e6f4f6; stroke: #0b7285; stroke-width: 2.5; }
+  .server { fill: #f3efe8; stroke: #c9c2b6; stroke-width: 2; }
+  .db { fill: #16181d; stroke: #16181d; stroke-width: 2; }
+  .db-text { fill: #ffffff; }
+  .flow { fill: none; stroke: #16181d; stroke-width: 3; }
+</style>
+</head>
+<body>
+<svg viewBox="0 50 1600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Process diagram: a card feed sends signed events to the Outlay webhook; services write to a SQLite database; the employee and manager views read and write through the REST API.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16181d"/>
+    </marker>
+  </defs>
+
+  <!-- The server -->
+  <rect class="server" x="410" y="130" width="800" height="690" rx="18"/>
+  <text class="zone" x="440" y="176">OUTLAY APP (NEXT.JS)</text>
+  <text class="zone" x="850" y="176">SERVICES (THE RULES)</text>
+
+  <!-- Outside: the card feed -->
+  <text class="zone" x="50" y="196">OUTSIDE OUTLAY</text>
+  <rect class="feed" x="50" y="220" width="280" height="130" rx="12"/>
+  <text class="name" x="74" y="270">Card feed</text>
+  <text class="detail" x="74" y="304">sends card events</text>
+  <text class="detail" x="74" y="330">(here: a simulator)</text>
+
+  <!-- Webhook -->
+  <rect class="box" x="440" y="220" width="330" height="130" rx="12"/>
+  <text class="name" x="464" y="270">Webhook</text>
+  <text class="code" x="464" y="304">/webhooks/card-events</text>
+  <text class="detail" x="464" y="330">checks the signature</text>
+
+  <!-- Card event service -->
+  <rect class="box" x="850" y="220" width="330" height="130" rx="12"/>
+  <text class="name" x="874" y="270">Card event service</text>
+  <text class="detail" x="874" y="304">records the transaction,</text>
+  <text class="detail" x="874" y="330">opens an expense for it</text>
+
+  <!-- Browser: the two views -->
+  <text class="zone" x="50" y="476">IN THE BROWSER</text>
+  <rect class="view" x="50" y="500" width="280" height="110" rx="12"/>
+  <text class="name" x="74" y="548">Employee view</text>
+  <text class="detail" x="74" y="580">add details, submit</text>
+  <rect class="view" x="50" y="650" width="280" height="110" rx="12"/>
+  <text class="name" x="74" y="698">Manager view</text>
+  <text class="detail" x="74" y="730">approve, reject, budget</text>
+  <text class="label" x="50" y="800">Both views ask the API for</text>
+  <text class="label" x="50" y="826">fresh data every 3 seconds.</text>
+
+  <!-- REST API -->
+  <rect class="box" x="440" y="500" width="330" height="260" rx="12"/>
+  <text class="name" x="464" y="550">REST API</text>
+  <text class="code" x="464" y="590">/api/v1/expenses</text>
+  <text class="code" x="464" y="620">/api/v1/transactions</text>
+  <text class="code" x="464" y="650">/api/v1/teams/:id/budget</text>
+  <text class="code" x="464" y="680">/api/v1/users</text>
+  <text class="detail" x="464" y="728">JSON in, JSON out</text>
+
+  <!-- The three services behind the API -->
+  <rect class="box" x="850" y="500" width="330" height="75" rx="12"/>
+  <text class="small-name" x="874" y="546">Expense service</text>
+  <rect class="box" x="850" y="592" width="330" height="75" rx="12"/>
+  <text class="small-name" x="874" y="638">Approval service</text>
+  <rect class="box" x="850" y="685" width="330" height="75" rx="12"/>
+  <text class="small-name" x="874" y="731">Budget service</text>
+
+  <!-- Database -->
+  <path class="db" d="M1310,470 v200 a120,30 0 0 0 240,0 v-200 a120,30 0 0 0 -240,0 z"/>
+  <ellipse cx="1430" cy="470" rx="120" ry="30" fill="#3d4148" stroke="#16181d" stroke-width="2"/>
+  <text class="name db-text" x="1430" y="566" text-anchor="middle">Database</text>
+  <text class="detail db-text" x="1430" y="600" text-anchor="middle">SQLite, one file</text>
+  <text class="code db-text" x="1430" y="632" text-anchor="middle">data/outlay.db</text>
+
+  <!-- Flows -->
+  <path class="flow" d="M330,285 H436" marker-end="url(#arrow)"/>
+  <text class="label" x="370" y="262" text-anchor="middle">signed</text>
+  <path class="flow" d="M770,285 H846" marker-end="url(#arrow)"/>
+  <path class="flow" d="M1180,285 H1430 V436" marker-end="url(#arrow)"/>
+
+  <path class="flow" d="M334,555 H436" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="flow" d="M334,705 H436" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <path class="flow" d="M770,537 H846" marker-end="url(#arrow)"/>
+  <path class="flow" d="M770,630 H846" marker-end="url(#arrow)"/>
+  <path class="flow" d="M770,722 H846" marker-end="url(#arrow)"/>
+
+  <path class="flow" d="M1180,537 H1245 V722 H1180"/>
+  <path class="flow" d="M1180,630 H1306" marker-end="url(#arrow)"/>
+  <text class="label" x="1278" y="612" text-anchor="middle">SQL</text>
+
+</svg>
+</body>
+</html>
