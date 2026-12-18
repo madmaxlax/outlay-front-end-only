@@ -12,6 +12,8 @@ Browser-only port of the Outlay expense demo. No backend and no persistence. A r
 | SQL | `lib/repositories/`, schema in `lib/db/migrations.ts` |
 | Seed data | `lib/db/seed.ts` |
 | Card feed button | `components/CardFeed.tsx`, events built in `lib/card-feed.ts` |
+| Demo disclaimer banner | `components/DemoBanner.tsx`. Closing it lasts until the next page load |
+| Share preview | `metadata` in `app/layout.tsx`, image `app/opengraph-image.png` (1200x630, served as a static file) |
 | Deploy pipeline | `.github/workflows/deploy.yml` |
 
 ## Rules

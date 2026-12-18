@@ -33,6 +33,10 @@ a { color: var(--accent); }
 .brand-customer { padding-left: 14px; border-left: 1px solid var(--hairline); color: var(--muted); }
 .switcher { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .switcher select { width: 290px; }
+.disclaimer { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 48px; position: relative; background: var(--ink); color: #fff; font-size: 15px; text-align: center; }
+.disclaimer-icon { flex: none; color: #ff8a4c; }
+.disclaimer-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: #fff; cursor: pointer; }
+.disclaimer-close:hover { background: rgba(255, 255, 255, 0.15); }
 .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; max-width: 1198px; margin: 0 auto 8px; padding: 10px 24px; border-block: 1px dashed var(--hairline); color: var(--muted); font-size: 15px; }
 .feed { display: flex; align-items: center; gap: 12px; }
 .feed .button { height: 34px; padding: 0 14px; font-size: 15px; }

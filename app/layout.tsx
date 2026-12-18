@@ -5,11 +5,23 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 import CardFeed from '../components/CardFeed.tsx';
+import DemoBanner from '../components/DemoBanner.tsx';
 import ViewAsSwitcher from '../components/ViewAsSwitcher.tsx';
 import './globals.css';
 
 // The icon is an empty one, so the browser does not ask the server for a favicon.
-export const metadata = { title: 'Outlay', icons: { icon: 'data:,' } };
+// The description and app/opengraph-image.png make the preview card when a link is shared.
+const description =
+  'Outlay is a demo expense app. Card purchases arrive from a simulated card feed, employees add details, and managers approve against a monthly team budget. All names and data are made up, and everything runs in your browser.';
+
+export const metadata = {
+  metadataBase: new URL('https://outlay-expenses.bcgxdemos.com'),
+  title: 'Outlay, a demo expense app',
+  description,
+  icons: { icon: 'data:,' },
+  openGraph: { type: 'website', siteName: 'Outlay', title: 'Outlay, a demo expense app', description, url: '/' },
+  twitter: { card: 'summary_large_image', title: 'Outlay, a demo expense app', description },
+};
 
 // The picker and the views read ?user= from the address. Next.js asks for a
 // Suspense boundary around anything that does, so it can build the rest ahead of time.
@@ -17,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <DemoBanner />
         <header className="top">
           <Link className="brand" href="/">
             <svg className="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
